@@ -20,8 +20,6 @@ from django.conf import settings
 from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('apps.categories.urls')),
-    path('', include('apps.products.urls')),
     path('', include('apps.users.urls')),
 ]
 

@@ -1,11 +1,14 @@
-from django.urls import path
+from rest_framework.routers import DefaultRouter
 
-from apps.users.views import UserAPIView, UserCreateAPIView, UserDetailAPIView, UserUpdateAPIView, UserDeleteAPIView
+from apps.users.views import UserAPI
+from apps.products.views import ProductsAPI
 
-urlpatterns = [
-    path('users/', UserAPIView.as_view(), name='user_api'),
-    path('create_user/', UserCreateAPIView.as_view(), name='user_create_api'),
-    path('detail_user/<int:pk>', UserDetailAPIView.as_view(), name='user_detail_api'),
-    path('update_user/<int:pk>', UserUpdateAPIView.as_view(), name='user_update_api'),
-    path('delete_user/<int:pk>', UserDeleteAPIView.as_view(), name='user_delete_api'),
-]
+
+
+router = DefaultRouter()
+router.register('user', UserAPI, 'api_user')
+router.register('products', ProductsAPI, 'api_products')
+
+
+
+urlpatterns = router.urls

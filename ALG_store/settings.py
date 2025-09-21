@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -42,7 +43,6 @@ INSTALLED_APPS = [
     'apps.categories',
     'apps.products',
     'apps.users',
-
 ]
 
 MIDDLEWARE = [
@@ -120,8 +120,10 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
-STATIC_ROOT = [BASE_DIR / 'static']
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -131,3 +133,16 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'users.USER'
+
+
+
+JAZZMIN_SETTINGS = {
+    "site_title" : 'ALG Store',
+    "site_header" : 'ALG Store',
+    "welcome_sign" : 'Добро пожаловать в панель администратора!!!',
+    "copyright" : 'ALG Store © 2025',
+
+    "site_logo" : 'static/image.png',
+
+    "show_ui_builder" : True,
+}
